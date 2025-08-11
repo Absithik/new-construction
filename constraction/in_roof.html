@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Service - Industrial Roof Construction</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Free HTML Templates" name="keywords">
+    <meta content="Free HTML Templates" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Boostrap Icon Cdn-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css">
+
+    <!-- Google Web Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat&family=Oswald:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Flaticon Font -->
+    <link href="lib/flaticon/font/flaticon.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/about.css" rel="stylesheet">
+
+
+    <style>
+        .bg_container {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url(img/background/roof-bg.jpg);
+            background-position: center;
+            background-size: cover;
+        }
+
+        a {
+            text-decoration: none !important;
+        }
+
+        /* Card Slider*/
+        .slider-container {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .card-slider {
+            display: flex;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            position: relative;
+        }
+
+        .card {
+            min-width: 220px;
+            height: 200px;
+            border-radius: 10px;
+            margin-right: 15px;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .card-img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-img {
+            transform: scale(1.2);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.466);
+            z-index: 1;
+        }
+
+        .card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            font-size: 20px;
+            z-index: 2;
+        }
+
+        .slider-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 15px;
+            gap: 10px;
+        }
+
+        .slider-btn {
+            background-color: rgb(51, 19, 19);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            outline: none;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .slider-btn:hover {
+            background-color: rgba(255, 123, 0, 0.8);
+            border: none;
+            outline: none;
+        }
+
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .card {
+                min-width: 180px;
+                height: 180px;
+            }
+
+            .card-overlay {
+                font-size: 16px;
+            }
+
+            .slider-btn {
+                width: 35px;
+                height: 35px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .card {
+                min-width: 140px;
+                height: 150px;
+            }
+
+            .card-overlay {
+                font-size: 14px;
+            }
+
+            .slider-btn {
+                width: 30px;
+                height: 30px;
+            }
+        }
+
+        /* Image Gallary */
+        .gallery-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .masonry {
+            columns: 1;
+            column-gap: 0;
+        }
+
+        @media (min-width: 576px) {
+            .masonry {
+                columns: 2;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .masonry {
+                columns: 3;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .masonry {
+                columns: 4;
+            }
+        }
+
+        .masonry-item {
+            display: inline-block;
+            width: 100%;
+            margin-bottom: 0;
+            position: relative;
+            overflow: hidden;
+            break-inside: avoid;
+        }
+
+        .masonry-content {
+            position: relative;
+            display: block;
+            overflow: hidden;
+        }
+
+        .masonry-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            padding: 2px;
+            transition: transform 0.3s ease;
+        }
+
+        .masonry-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(22, 22, 22, 0.3);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .masonry-content:hover .masonry-img {
+            transform: scale(1.2);
+        }
+
+        .img-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 0.75rem;
+            text-align: center;
+            z-index: 2;
+            transition: opacity 0.3s ease;
+            opacity: 0;
+        }
+
+        .masonry-content:hover .img-caption {
+            opacity: 1;
+        }
+
+        /* Modal Styles */
+        .modal-content {
+            background-color: transparent;
+            border: none;
+        }
+
+        .modal-body {
+            padding: 0;
+        }
+
+        .modal-img {
+            width: auto;
+            max-width: 100%;
+            max-height: 90vh;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            color: white;
+            font-size: 30px;
+            font-weight: bold;
+            z-index: 1050;
+            opacity: 0.8;
+            text-shadow: 0 0 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .close:hover {
+            opacity: 1;
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Call to Action */
+        .call_action {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url(img/background/cta.jpg);
+            background-position: center;
+            background-size: cover;
+        }
+
+        .btn_cta {
+            border-radius: 20px;
+            font-weight: bold;
+            border: none;
+            outline: none;
+            transition: 0.3s ease;
+        }
+
+        .btn_cta:hover {
+            background-color: #075E54;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar Start -->
+    <div class="container-fluid position-relative nav-bar p-0">
+        <div class="container-fluid position-relative" style="z-index: 9;">
+            <nav class="navbar navbar-expand-lg bg-white navbar-dark py-3 py-lg-0 pl-3 pl-lg-5">
+                <a href="" class="navbar-brand">
+                    <img src="img/SDC_Logo.png">
+                </a>
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-center px-3" id="navbarCollapse">
+                    <div class="navbar-nav ml-2 py-0">
+                        <a href="index.html" class="nav-item nav-link active">Home</a>
+                        <div class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">About</a>
+                            <div class="dropdown-menu rounded-0 m-0">
+                                <a href="about.html" class="dropdown-item">About Us</a>
+                                <a href="ourteam.html" class="dropdown-item">Our Team</a>
+                            </div>
+                        </div>
+                        <div class="nav-item dropdown">
+                            <a href="project.html" class="nav-link dropdown-toggle" data-toggle="dropdown">Project</a>
+                            <div class="dropdown-menu rounded-0 m-0">
+                                <a href="construction.html" class="dropdown-item">Construction</a>
+                                <a href="renovation.html" class="dropdown-item">Renovation</a>
+                                <a href="industrial.html" class="dropdown-item">Industrial</a>
+                                <a href="government.html" class="dropdown-item">Government</a>
+                            </div>
+                        </div>
+
+                        <div class="nav-item dropdown">
+                            <a href="service.html" class="nav-link dropdown-toggle" data-toggle="dropdown">Services</a>
+                            <div class="dropdown-menu rounded-0 m-0">
+                                <a href="commercial.html" class="dropdown-item">Commercial Buliding</a>
+                                <a href="in_build.html" class="dropdown-item">Industrial Building</a>
+                                <a href="in_roof.html" class="dropdown-item">Industrial Roof</a>
+                                <a href="Cement.html" class="dropdown-item">Cement Road</a>
+                                <a href="water.html" class="dropdown-item">Water Proofing</a>
+                                <a href="interior.html" class="dropdown-item">Interior Design</a>
+                                <a href="reno.html" class="dropdown-item">Renovation</a>
+                                <a href="govern.html" class="dropdown-item">Government Project</a>
+                            </div>
+                        </div>
+                        <a href="blog.html" class="nav-item nav-link">Blog</a>
+                        <a href="contact.html" class="nav-item nav-link">Contact</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </div>
+    <!-- Navbar End -->
+
+    <!-- Page Header Start -->
+    <div class="container-fluid bg-secondary py-5 bg_container">
+        <div class="container py-5">
+            <div class="row align-items-center py-4">
+                <div class="col-md-6 text-center text-md-left">
+                    <h1 class="mt-md-2 mt-lg-3 mb-4 mb-md-0 text-primary text-uppercase">Industrial Roof Construction
+                    </h1>
+                </div>
+                <div class="col-md-6 text-center text-md-right">
+                    <div class="d-inline-flex align-items-center">
+                        <a class="btn btn-outline-primary" href="index.html">Home</a>
+                        <i class="fas fa-angle-double-right text-primary mx-2"></i>
+                        <a class="btn btn-outline-primary disabled" href="#">Industrial Roof Construction</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header Start -->
+
+
+    <!-- Detail Start -->
+    <div class="container mb-md-5 mt-5 pt-4">
+        <div class="row text-center">
+            <div class="col-12">
+                <h1 class="code_color">Industrial Roof construction</h1>
+                <p class="pt-2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Autem, fugiat quod aperiam
+                    reprehenderit omnis quidem tempore repellat amet facilis aliquid debitis quo adipisci. Placeat at
+                    sint est unde facere ab praesentium odio quaerat fugiat, et odit quae consectetur possimus itaque.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mt-sm-5 pb-5">
+        <div class="row">
+            <div class="col-md-6 mb-4 mb-md-0 order-2 order-md-1 align-items-center">
+                <img src="img/roof/roof-1.jpg" alt="commercial image-1 Image" class="img-fluid rounded mt-md-4">
+            </div>
+
+            <div class="col-md-6 order-1 order-md-2 mt-md-0 pt-lg-2">
+                <h1 class="mt-md-2 mt-lg-3 section-title pb-md-3 pb-lg-3">Factory Roof Construction</h1>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum aspernatur fugit animi at accusantium
+                    sit dolores corporis sunt voluptates. Quisquam iusto hic quasi debitis odio provident laboriosam
+                    fugit inventore ab ex facilis alias excepturi, voluptatibus culpa possimus perspiciatis saepe
+                    deleniti vitae mollitia nulla ipsa temporibus architecto sequi blanditiis! Harum reprehenderit
+                    officia quisquam placeat quos, saepe ab. Tempore perspiciatis, unde maxime suscipit mollitia
+                    quibusdam ipsam aliquid corporis corrupti fugit autem sint.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mt-sm-5 pb-5">
+        <div class="row">
+            <div class="col-md-6 order-2 order-md-1 mt-md-0 pt-lg-2">
+                <h1 class="mt-md-2 mt-lg-3 section-title pb-md-3 pb-lg-3 order-1 order-md-1">Home Roof Construction</h1>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum aspernatur fugit animi at accusantium
+                    sit dolores corporis sunt voluptates. Quisquam iusto hic quasi debitis odio provident laboriosam
+                    fugit inventore ab ex facilis alias excepturi, voluptatibus culpa possimus perspiciatis saepe
+                    deleniti vitae mollitia nulla ipsa temporibus architecto sequi blanditiis! Harum reprehenderit
+                    officia quisquam placeat quos, saepe ab. Tempore perspiciatis, unde maxime suscipit mollitia
+                    quibusdam ipsam aliquid corporis corrupti fugit autem sint.</p>
+            </div>
+
+            <div class="col-md-6 mb-4 mb-md-0 order-3 order-md-2 align-items-center">
+                <img src="img/roof/roof-2.jpg" alt="commercial image-1 Image" class="img-fluid rounded mt-md-4">
+            </div>
+        </div>
+    </div>
+
+    <div class="container mt-sm-5 pb-5">
+        <div class="row">
+            <div class="col-md-6 mb-4 mb-md-0 order-2 order-md-1 align-items-center">
+                <img src="img/roof/roof-3.jpg" alt="commercial image-1 Image" class="img-fluid rounded mt-md-4">
+            </div>
+
+            <div class="col-md-6 order-1 order-md-2 mt-md-0 pt-lg-2">
+                <h1 class="mt-md-2 mt-lg-3 section-title pb-md-3 pb-lg-3">Form Roof Construction</h1>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum aspernatur fugit animi at accusantium
+                    sit dolores corporis sunt voluptates. Quisquam iusto hic quasi debitis odio provident laboriosam
+                    fugit inventore ab ex facilis alias excepturi, voluptatibus culpa possimus perspiciatis saepe
+                    deleniti vitae mollitia nulla ipsa temporibus architecto sequi blanditiis! Harum reprehenderit
+                    officia quisquam placeat quos, saepe ab. Tempore perspiciatis, unde maxime suscipit mollitia
+                    quibusdam ipsam aliquid corporis corrupti fugit autem sint.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card Slider -->
+
+    <div class="slider-container mt-md-3 mt-lg-3">
+        <h1 class="section-title mb-3">Related interests</h1>
+        <p class="text-center">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Eius nemo non nam molestiae
+            assumenda recusandae,
+            labore fuga saepe et eligendi.</p>
+        <div class="card-slider">
+            <div class="card" data-index="0">
+                <img src="img/roof/roof-7.jpg" alt="Sawtooth Roof" class="card-img">
+                <div class="card-overlay">Sawtooth Roof</div>
+            </div>
+            <div class="card" data-index="1">
+                <img src="img/roof/roof-6.jpg" alt="Roof" class="card-img">
+                <div class="card-overlay">Home Roof</div>
+            </div>
+            <div class="card" data-index="2">
+                <img src="img/roof/roof-5.jpg" alt="Architecture" class="card-img">
+                <div class="card-overlay">Architecture</div>
+            </div>
+            <div class="card" data-index="3">
+                <img src="img/roof/roof-4.jpg" alt="Industrial Architecture" class="card-img">
+                <div class="card-overlay">Industrial Architecture</div>
+            </div>
+            <div class="card" data-index="4">
+                <img src="img/roof/roof-8.jpg" alt="Factory Architecture" class="card-img">
+                <div class="card-overlay">Factory Architecture</div>
+            </div>
+        </div>
+        <div class="slider-nav">
+            <button class="slider-btn prev-btn">
+                < </button>
+                    <button class="slider-btn next-btn">></button>
+        </div>
+    </div>
+
+    <!-- Image Gallary -->
+
+    <div class="gallery-container">
+        <h1 class="section-title m-5">Image Gallary</h1>
+        <div class="masonry">
+            <!-- Item 1: Tall -->
+            <div class="masonry-item">
+                <div class="masonry-content" data-bs-toggle="modal" data-bs-target="#imageModal"
+                    data-img-src="/api/placeholder/600/750" data-img-title="Loft Bedroom">
+                    <img src="img/roof/roof-9.jpg" alt="Loft Bedroom" class="masonry-img">
+                    <!-- <div class="img-caption">
+                        <h5 class="m-0">Loft Bedroom</h5>
+                    </div> -->
+                </div>
+            </div>
+
+            <!-- Item 2: Wide -->
+            <div class="masonry-item">
+                <div class="masonry-content" data-bs-toggle="modal" data-bs-target="#imageModal"
+                    data-img-src="/api/placeholder/800/500" data-img-title="Glass Interior">
+                    <img src="img/roof/roof-10.webp" alt="Glass Interior" class="masonry-img">
+                    <!-- <div class="img-caption">
+                        <h5 class="m-0">Glass Interior</h5>
+                    </div> -->
+                </div>
+            </div>
+
+            <!-- Item 3: Rectangular -->
+            <div class="masonry-item">
+                <div class="masonry-content" data-bs-toggle="modal" data-bs-target="#imageModal"
+                    data-img-src="/api/placeholder/600/800" data-img-title="Building Section">
+                    <img src="img/roof/roof-11.webp" alt="Building Section" class="masonry-img">
+                    <!-- <div class="img-caption">
+                        <h5 class="m-0">Building Section</h5>
+                    </div> -->
+                </div>
+            </div>
+
+            <!-- Item 4: Square -->
+            <div class="masonry-item">
+                <div class="masonry-content" data-bs-toggle="modal" data-bs-target="#imageModal"
+                    data-img-src="/api/placeholder/600/600" data-img-title="Modern Museum">
+                    <img src="img/roof/roof-12.jpg" alt="Modern Museum" class="masonry-img">
+                    <!-- <div class="img-caption">
+                        <h5 class="m-0">Modern Museum</h5>
+                    </div> -->
+                </div>
+            </div>
+
+            <!-- Item 5: Short Wide -->
+            <div class="masonry-item">
+                <div class="masonry-content" data-bs-toggle="modal" data-bs-target="#imageModal"
+                    data-img-src="/api/placeholder/800/450" data-img-title="Gallery Space">
+                    <img src="img/roof/roof-13.jpg" alt="Gallery Space" class="masonry-img">
+                    <!-- <div class="img-caption">
+                        <h5 class="m-0">Gallery Space</h5>
+                    </div> -->
+                </div>
+            </div>
+
+            <!-- Item 6: Diagram -->
+            <div class="masonry-item">
+                <div class="masonry-content" data-bs-toggle="modal" data-bs-target="#imageModal"
+                    data-img-src="/api/placeholder/600/650" data-img-title="Roof Architecture Types">
+                    <img src="img/roof/roof-14.jpg" alt="Roof Architecture Types" class="masonry-img">
+                    <!-- <div class="img-caption">
+                        <h5 class="m-0">Roof Architecture Types</h5>
+                    </div> -->
+                </div>
+            </div>
+
+            <!-- Item 7: Tall -->
+            <div class="masonry-item">
+                <div class="masonry-content" data-bs-toggle="modal" data-bs-target="#imageModal"
+                    data-img-src="/api/placeholder/550/900" data-img-title="Timber Structure">
+                    <img src="img/roof/roof-15.jpg" alt="Timber Structure" class="masonry-img">
+                    <!-- <div class="img-caption">
+                        <h5 class="m-0">Timber Structure</h5>
+                    </div> -->
+                </div>
+            </div>
+
+            <!-- Item 8: Wide -->
+            <div class="masonry-item">
+                <div class="masonry-content" data-bs-toggle="modal" data-bs-target="#imageModal"
+                    data-img-src="/api/placeholder/800/400" data-img-title="Wooden Pavilion">
+                    <img src="img/roof/roof-16.jpg" alt="Wooden Pavilion" class="masonry-img">
+                    <!-- <div class="img-caption">
+                        <h5 class="m-0">Wooden Pavilion</h5>
+                    </div> -->
+                </div>
+            </div>
+
+            <!-- Item 9: Technical Drawings -->
+            <div class="masonry-item">
+                <div class="masonry-content" data-bs-toggle="modal" data-bs-target="#imageModal"
+                    data-img-src="/api/placeholder/700/700" data-img-title="Technical Drawings">
+                    <img src="img/roof/roof-17.jpg" alt="Technical Drawings" class="masonry-img">
+                    <!-- <div class="img-caption">
+                        <h5 class="m-0">Technical Drawings</h5>
+                    </div> -->
+                </div>
+            </div>
+
+            <!-- Item 10: Light Study -->
+            <div class="masonry-item">
+                <div class="masonry-content" data-bs-toggle="modal" data-bs-target="#imageModal"
+                    data-img-src="/api/placeholder/650/500" data-img-title="Light Study">
+                    <img src="img/roof/roof-18.jpg" alt="Light Study" class="masonry-img">
+                    <!-- <div class="img-caption">
+                        <h5 class="m-0">Light Study</h5>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to action Start-->
+
+    <section class="call_action text-white text-center py-5 mt-5 mb-5">
+        <div class="container">
+            <h2 class="display-4 fw-bold text-white">Need Support?</h2>
+            <p class="lead pt-2">24 / 7 Customer Support</p>
+            <a href="#" class="btn_cta btn btn-primary btn-lg fw-bold"><i class="fa-brands fa-whatsapp"></i> Contact
+                Us</a>
+        </div>
+    </section>
+
+    <!-- Footer Start -->
+    <div class="container-fluid bg-dark text-white py-5 px-sm-3 px-md-5">
+        <div class="row pt-5">
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h4 class="text-primary mb-4">Get In Touch</h4>
+                <p><i class="fa fa-map-marker-alt mr-2"></i>123 Street, New York, USA</p>
+                <p><i class="fa fa-phone-alt mr-2"></i>+012 345 67890</p>
+                <p><i class="fa fa-envelope mr-2"></i>info@example.com</p>
+                <div class="d-flex justify-content-start mt-4">
+                    <a class="btn btn-outline-light rounded-circle text-center mr-2 px-0"
+                        style="width: 38px; height: 38px;" href="#"><i class="fab fa-twitter"></i></a>
+                    <a class="btn btn-outline-light rounded-circle text-center mr-2 px-0"
+                        style="width: 38px; height: 38px;" href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a class="btn btn-outline-light rounded-circle text-center mr-2 px-0"
+                        style="width: 38px; height: 38px;" href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a class="btn btn-outline-light rounded-circle text-center mr-2 px-0"
+                        style="width: 38px; height: 38px;" href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h4 class="text-primary mb-4">Quick Links</h4>
+                <div class="d-flex flex-column justify-content-start">
+                    <a class="text-white mb-2" href="index.html"><i class="fa fa-angle-right mr-2"></i>Home</a>
+                    <a class="text-white mb-2" href="about.html"><i class="fa fa-angle-right mr-2"></i>About Us</a>
+                    <a class="text-white mb-2" href="project.html"><i class="fa fa-angle-right mr-2"></i>Projects</a>
+                    <a class="text-white mb-2" href="service.html"><i class="fa fa-angle-right mr-2"></i>Services</a>
+                    <a class="text-white mb-2" href="blog.html"><i class="fa fa-angle-right mr-2"></i>Blog</a>
+                    <a class="text-white" href="contact.html"><i class="fa fa-angle-right mr-2"></i>Contact</a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h4 class="text-primary mb-4">Services</h4>
+                <div class="d-flex flex-column justify-content-start">
+                    <a class="text-white mb-2" href="Construction.html"><i
+                            class="fa fa-angle-right mr-2"></i>Construction</a>
+                    <a class="text-white mb-2" href="Renovation.html"><i
+                            class="fa fa-angle-right mr-2"></i>Renovation</a>
+                    <a class="text-white" href="Interior.html"><i class="fa fa-angle-right mr-2"></i>Interior
+                        Designs</a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h4 class="text-primary mb-4">Newsletter</h4>
+                <form action="">
+                    <div class="form-group">
+                        <input type="text" class="form-control border-0" placeholder="Your Name" required="required" />
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="form-control border-0" placeholder="Your Email"
+                            required="required" />
+                    </div>
+                    <div>
+                        <button class="btn btn-lg btn-primary btn-block border-0" type="submit">Submit Now</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="container border-top border-secondary pt-5">
+            <p class="m-0 text-center text-white">
+                &copy; <a class="text-white font-weight-bold" href="#">Your Site Name</a>. All Rights Reserved.
+                Designed by <a class="text-white font-weight-bold" href="https://nkmoderntechnology.com/">nk modern
+                    technology</a>
+            </p>
+        </div>
+    </div>
+    <!-- Footer End -->
+
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary back-to-top"><i class="fa fa-angle-double-up"></i></a>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="lib/isotope/isotope.pkgd.min.js"></script>
+    <script src="lib/lightbox/js/lightbox.min.js"></script>
+
+    <!-- Contact Javascript File -->
+    <script src="mail/jqBootstrapValidation.min.js"></script>
+    <script src="mail/contact.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+
+    <!-- Card Slider -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const slider = document.querySelector('.card-slider');
+            const cards = document.querySelectorAll('.card');
+            const prevBtn = document.querySelector('.prev-btn');
+            const nextBtn = document.querySelector('.next-btn');
+            let currentIndex = 0;
+
+            // Calculate card width (including margin)
+            function getCardWidth() {
+                return cards[0].offsetWidth + parseInt(window.getComputedStyle(cards[0]).marginRight);
+            }
+
+            // Function to move the slider
+            function moveToSlide(index) {
+                currentIndex = index;
+
+                // Circular navigation
+                if (currentIndex < 0) {
+                    currentIndex = cards.length - 1;
+                } else if (currentIndex >= cards.length) {
+                    currentIndex = 0;
+                }
+
+                slider.scrollLeft = currentIndex * getCardWidth();
+                updateCodeDisplay(currentIndex);
+            }
+
+            // Update the code display section
+            function updateCodeDisplay(index) {
+                // This would update the displayed code based on current slide
+                console.log(`Current slide index: ${index}`);
+            }
+
+            // Next button click handler
+            nextBtn.addEventListener('click', () => {
+                moveToSlide(currentIndex + 1);
+            });
+
+            // Previous button click handler
+            prevBtn.addEventListener('click', () => {
+                moveToSlide(currentIndex - 1);
+            });
+
+            // Auto slide function
+            function autoSlide() {
+                moveToSlide(currentIndex + 1);
+            }
+
+            // Set interval for automatic sliding
+            let slideInterval = setInterval(autoSlide, 3000);
+
+            // Pause sliding on hover
+            slider.addEventListener('mouseenter', () => {
+                clearInterval(slideInterval);
+            });
+
+            // Resume sliding when mouse leaves
+            slider.addEventListener('mouseleave', () => {
+                clearInterval(slideInterval);
+                slideInterval = setInterval(autoSlide, 3000);
+            });
+
+            // Handle window resize to adjust card width calculation
+            window.addEventListener('resize', function () {
+                moveToSlide(currentIndex);
+            });
+
+            // Code tabs functionality
+            const codeTabs = document.querySelectorAll('.code-tab');
+            const codeContents = document.querySelectorAll('.code-content');
+
+            codeTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active class from all tabs and contents
+                    codeTabs.forEach(t => t.classList.remove('active'));
+                    codeContents.forEach(c => c.classList.remove('active'));
+
+                    // Add active class to clicked tab
+                    tab.classList.add('active');
+
+                    // Show corresponding content
+                    const tabId = tab.getAttribute('data-tab');
+                    document.getElementById(`${tabId}-code`).classList.add('active');
+                });
+            });
+        });
+    </script>
+
+    <!-- Image Gallary -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Script to update modal image when triggered
+        document.addEventListener('DOMContentLoaded', function () {
+            const imageModal = document.getElementById('imageModal');
+            if (imageModal) {
+                imageModal.addEventListener('show.bs.modal', function (event) {
+                    const button = event.relatedTarget;
+                    const imgSrc = button.getAttribute('data-img-src');
+                    const imgTitle = button.getAttribute('data-img-title');
+
+                    const modalImg = imageModal.querySelector('.modal-img');
+                    const modalTitle = document.getElementById('modalTitle');
+
+                    modalImg.src = imgSrc;
+                    modalTitle.textContent = imgTitle;
+                });
+            }
+        });
+    </script>
+
+</body>
+
+</html>

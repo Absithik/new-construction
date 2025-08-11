@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Service - Governmant Project Construction</title>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <meta content="Free HTML Templates" name="keywords" />
+  <meta content="Free HTML Templates" name="description" />
+
+  <!-- Favicon -->
+  <link href="img/favicon.ico" rel="icon" />
+
+  <!-- Boostrap Icon Cdn-->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
+
+  <!-- Google Web Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat&family=Oswald:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Flaticon Font -->
+  <link href="lib/flaticon/font/flaticon.css" rel="stylesheet" />
+
+  <!-- Libraries Stylesheet -->
+  <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet" />
+  <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet" />
+
+  <!-- Customized Bootstrap Stylesheet -->
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/about.css" rel="stylesheet">
+
+
+  <style>
+    .bg_container {
+      background-image: linear-gradient(rgba(0, 0, 0, 0.7),
+          rgba(0, 0, 0, 0.7)),
+        url(img/background/gv-bg.jpg);
+      background-position: center;
+      background-size: cover;
+    }
+
+    a {
+      text-decoration: none !important;
+    }
+
+    :root {
+      --primary-color: #2c3e50;
+      --secondary-color: #e74c3c;
+      --accent-color: #f39c12;
+      --bg-light: #ecf0f1;
+    }
+
+    /* Container Sections */
+    .content-section {
+      padding: 80px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .content-section:nth-child(even) {
+      background-color: var(--bg-light);
+    }
+
+    .section-image {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .section-image:hover {
+      transform: translateY(-5px);
+    }
+
+    .section-content h2 {
+      color: var(--primary-color);
+      font-weight: 700;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .section-content h2::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg,
+          var(--secondary-color),
+          var(--accent-color));
+      border-radius: 2px;
+    }
+
+    .section-content p {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      text-align: justify;
+    }
+
+    .btn-custom {
+      background: linear-gradient(135deg,
+          var(--secondary-color),
+          var(--accent-color));
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      color: white;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-custom:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(231, 76, 60, 0.3);
+      color: white;
+    }
+
+    /* Content Slider */
+    .slider-section {
+      padding: 80px 0;
+      background: linear-gradient(135deg, var(--primary-color), #34495e);
+      color: white;
+    }
+
+    .slider-container {
+      position: relative;
+      max-width: 1000px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 50px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .slider-content {
+      display: none;
+      text-align: center;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    .slider-content.active {
+      display: block;
+    }
+
+    .slider-content h3 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .slider-content p {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    .slider-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.2);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: white;
+      font-size: 1.5rem;
+    }
+
+    .slider-nav:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .slider-nav.prev {
+      left: -30px;
+    }
+
+    .slider-nav.next {
+      right: -30px;
+    }
+
+    .slider-indicators {
+      display: flex;
+      justify-content: center;
+      margin-top: 30px;
+      gap: 10px;
+    }
+
+    .indicator {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .indicator.active {
+      background: white;
+      transform: scale(1.2);
+    }
+
+    /* Carousel */
+    .carousel-item img {
+      height: 500px;
+      object-fit: cover;
+    }
+
+    .project-card {
+      transition: transform 0.3s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .hero-section {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+    }
+
+    @media (max-width: 768px) {
+      .carousel-item img {
+        height: 300px;
+      }
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .content-section {
+        padding: 50px 0;
+      }
+
+      .section-image {
+        height: 250px;
+        margin-bottom: 30px;
+      }
+
+      .banner-content h1 {
+        font-size: 2.5rem;
+      }
+
+      .banner-content p {
+        font-size: 1.2rem;
+      }
+
+      .slider-container {
+        padding: 30px 20px;
+        margin: 0 20px;
+      }
+
+      .slider-nav {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+      }
+
+      .slider-nav.prev {
+        left: -25px;
+      }
+
+      .slider-nav.next {
+        right: -25px;
+      }
+
+      .slider-content h3 {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .banner-content h1 {
+        font-size: 2rem;
+      }
+
+      .banner-content p {
+        font-size: 1rem;
+      }
+
+      .slider-content h3 {
+        font-size: 1.5rem;
+      }
+
+      .slider-content p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+
+  <!-- Navbar Start -->
+  <div class="container-fluid position-relative nav-bar p-0">
+    <div class="container-fluid position-relative" style="z-index: 9;">
+      <nav class="navbar navbar-expand-lg bg-white navbar-dark py-3 py-lg-0 pl-3 pl-lg-5">
+        <a href="" class="navbar-brand">
+          <img src="img/SDC_Logo.png">
+        </a>
+        <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-between px-3" id="navbarCollapse">
+          <div class="navbar-nav ml-2 py-0">
+            <a href="index.html" class="nav-item nav-link active">Home</a>
+            <div class="nav-item dropdown">
+              <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">About</a>
+              <div class="dropdown-menu rounded-0 m-0">
+                <a href="about.html" class="dropdown-item">About Us</a>
+                <a href="ourteam.html" class="dropdown-item">Our Team</a>
+              </div>
+            </div>
+            <div class="nav-item dropdown">
+              <a href="project.html" class="nav-link dropdown-toggle" data-toggle="dropdown">Project</a>
+              <div class="dropdown-menu rounded-0 m-0">
+                <a href="construction.html" class="dropdown-item">Construction</a>
+                <a href="renovation.html" class="dropdown-item">Renovation</a>
+                <a href="industrial.html" class="dropdown-item">Industrial</a>
+                <a href="government.html" class="dropdown-item">Government</a>
+              </div>
+            </div>
+
+            <div class="nav-item dropdown">
+              <a href="service.html" class="nav-link dropdown-toggle" data-toggle="dropdown">Services</a>
+              <div class="dropdown-menu rounded-0 m-0">
+                <a href="commercial.html" class="dropdown-item">Commercial Buliding</a>
+                <a href="in_build.html" class="dropdown-item">Industrial Building</a>
+                <a href="in_roof.html" class="dropdown-item">Industrial Roof</a>
+                <a href="Cement.html" class="dropdown-item">Cement Road</a>
+                <a href="water.html" class="dropdown-item">Water Proofing</a>
+                <a href="interior.html" class="dropdown-item">Interior Design</a>
+                <a href="reno.html" class="dropdown-item">Renovation</a>
+                <a href="govern.html" class="dropdown-item">Government Project</a>
+              </div>
+            </div>
+            <a href="blog.html" class="nav-item nav-link">Blog</a>
+            <a href="contact.html" class="nav-item nav-link">Contact</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+  <!-- Navbar End -->
+
+
+  <!-- Page Header Start -->
+  <div class="container-fluid bg-secondary py-5 bg_container">
+    <div class="container py-5">
+      <div class="row align-items-center py-4">
+        <div class="col-md-6 text-center text-md-left">
+          <h1 class="mb-4 mb-md-0 text-primary text-uppercase">
+            Governmant Project Construction
+          </h1>
+        </div>
+        <div class="col-md-6 text-center text-md-right">
+          <div class="d-inline-flex align-items-center">
+            <a class="btn btn-outline-primary" href="index.html">Home</a>
+            <i class="fas fa-angle-double-right text-primary mx-2"></i>
+            <a class="btn btn-outline-primary disabled" href="#">Governmant Project Construction</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Page Header End -->
+
+  <!-- Container 1 -->
+  <section class="content-section" id="content">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 col-md-6 mb-4 mb-md-0">
+          <img src="img/government/gv-1.jpg" alt="Construction Planning" class="section-image" />
+        </div>
+        <div class="col-lg-6 col-md-6">
+          <div class="section-title ps-lg-4">
+            <h2>Strategic Planning & Design</h2>
+            <p>
+              Our government infrastructure projects begin with comprehensive
+              strategic planning and innovative design solutions. We
+              collaborate with urban planners, architects, and engineers to
+              create sustainable and efficient public infrastructure that
+              serves communities for generations.
+            </p>
+            <p>
+              From conceptual design to detailed blueprints, every aspect is
+              meticulously planned to ensure optimal functionality, safety,
+              and environmental compliance. Our team leverages cutting-edge
+              technology and best practices to deliver exceptional results.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Container 2 -->
+  <section class="content-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 col-md-6 order-md-2 mb-4 mb-md-0">
+          <img src="img/government/gv-2.jpg" alt="Construction Execution" class="section-image" />
+        </div>
+        <div class="col-lg-6 col-md-6 order-md-1">
+          <div class="section-title pe-lg-4">
+            <h2>Construction Excellence</h2>
+            <p>
+              Our construction phase combines traditional craftsmanship with
+              modern technology to deliver superior infrastructure projects.
+              We maintain the highest standards of quality control and safety
+              protocols throughout the construction process.
+            </p>
+            <p>
+              With experienced project managers and skilled craftsmen, we
+              ensure timely completion while adhering to all regulatory
+              requirements and budget constraints. Our commitment to
+              excellence has earned us recognition as a trusted government
+              contractor.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Container 3 -->
+  <section class="content-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 col-md-6 mb-4 mb-md-0">
+          <img src="img/government/gv-3.jpg" alt="Project Completion" class="section-image" />
+        </div>
+        <div class="col-lg-6 col-md-6">
+          <div class="section-title ps-lg-4">
+            <h2>Sustainable Infrastructure</h2>
+            <p>
+              We specialize in creating environmentally sustainable
+              infrastructure that reduces carbon footprint while maximizing
+              efficiency. Our green building practices and renewable energy
+              integration make our projects models for future development.
+            </p>
+            <p>
+              Post-completion, we provide comprehensive maintenance and
+              support services to ensure long-term performance and value. Our
+              commitment extends beyond construction to lifetime partnership
+              with our government clients.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Content Slider Section -->
+  <section class="slider-section">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="display-4 fw-bold">Our Achievements</h2>
+        <p class="lead">
+          Delivering Excellence in Government Infrastructure Projects
+        </p>
+      </div>
+      <div class="slider-container">
+        <div class="slider-content active">
+          <h3>100+ Projects Completed</h3>
+          <p>
+            Over two decades of experience in government infrastructure
+            development, we have successfully completed more than 500 projects
+            ranging from roads and bridges to public buildings and utilities.
+            Our track record speaks to our commitment to excellence and
+            reliability.
+          </p>
+
+        </div>
+        <div class="slider-content">
+          <h3>Award-Winning Quality</h3>
+          <p>
+            Our commitment to quality has been recognized with numerous
+            industry awards and certifications. We maintain ISO 9001 quality
+            management standards and have received excellence awards from
+            government agencies for our outstanding project delivery and
+            innovation.
+          </p>
+
+        </div>
+        <div class="slider-content">
+          <h3>Sustainable Future</h3>
+          <p>
+            Leading the way in green construction and sustainable development,
+            we integrate renewable energy solutions and eco-friendly materials
+            in all our projects. Our commitment to environmental
+            responsibility ensures a better future for generations to come.
+          </p>
+
+        </div>
+        <button class="slider-nav prev" onclick="changeSlide(-1)">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="slider-nav next" onclick="changeSlide(1)">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+        <div class="slider-indicators">
+          <span class="indicator active" onclick="currentSlide(1)"></span>
+          <span class="indicator" onclick="currentSlide(2)"></span>
+          <span class="indicator" onclick="currentSlide(3)"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Carousel -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-12 text-center">
+          <h2 class="display-5 fw-bold text-dark mb-3">
+            Our Project Portfolio
+          </h2>
+          <p class="lead text-dark">
+            Comprehensive overview of our construction achievements
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6 mt-5">
+          <div class="card project-card h-100 border-0 shadow-sm">
+            <img src="img/government/gv-4.jpg" class="card-img-top" alt="Government Building"
+              style="height: 200px; object-fit: cover" />
+            <div class="card-body">
+              <h5 class="card-title fw-bold text-primary">
+                Administrative Buildings
+              </h5>
+              <p class="card-text text-dark">
+                Modern government facilities designed for efficiency and
+                public service excellence.
+              </p>
+              <div class="d-flex align-items-center text-success">
+                <i class="fas fa-check-circle me-2"></i>
+                <small class="fw-semibold">Completed Projects: 15</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mt-5">
+          <div class="card project-card h-100 border-0 shadow-sm">
+            <img src="img/government/gv-5.jpg" class="card-img-top" alt="Infrastructure"
+              style="height: 200px; object-fit: cover" />
+            <div class="card-body">
+              <h5 class="card-title fw-bold text-primary">
+                Infrastructure Development
+              </h5>
+              <p class="card-text text-dark">
+                Roads, highways, and transportation infrastructure connecting
+                communities.
+              </p>
+              <div class="d-flex align-items-center text-success">
+                <i class="fas fa-check-circle me-2"></i>
+                <small class="fw-semibold">Completed Projects: 23</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mt-5">
+          <div class="card project-card h-100 border-0 shadow-sm">
+            <img src="img/government/gv-6.jpg" class="card-img-top" alt="Bridge"
+              style="height: 200px; object-fit: cover" />
+            <div class="card-body">
+              <h5 class="card-title fw-bold text-primary">
+                Bridge Construction
+              </h5>
+              <p class="card-text text-dark">
+                Engineering marvels that connect communities and facilitate
+                commerce.
+              </p>
+              <div class="d-flex align-items-center text-success">
+                <i class="fas fa-check-circle me-2"></i>
+                <small class="fw-semibold">Completed Projects: 8</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mt-5">
+          <div class="card project-card h-100 border-0 shadow-sm">
+            <img src="img/government/gv-7.jpg" class="card-img-top" alt="Healthcare"
+              style="height: 200px; object-fit: cover" />
+            <div class="card-body">
+              <h5 class="card-title fw-bold text-primary">
+                Healthcare Facilities
+              </h5>
+              <p class="card-text text-dark">
+                Hospitals and medical centers providing essential healthcare
+                services.
+              </p>
+              <div class="d-flex align-items-center text-warning">
+                <i class="fas fa-clock me-2"></i>
+                <small class="fw-semibold">In Progress: 3</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mt-5">
+          <div class="card project-card h-100 border-0 shadow-sm">
+            <img src="img/government/gv-8.jpg" class="card-img-top" alt="Education"
+              style="height: 200px; object-fit: cover" />
+            <div class="card-body">
+              <h5 class="card-title fw-bold text-primary">
+                Educational Institutions
+              </h5>
+              <p class="card-text text-dark">
+                Schools and universities fostering learning and development.
+              </p>
+              <div class="d-flex align-items-center text-success">
+                <i class="fas fa-check-circle me-2"></i>
+                <small class="fw-semibold">Completed Projects: 12</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mt-5">
+          <div class="card project-card h-100 border-0 shadow-sm">
+            <img src="img/government/gv-9.jpg" class="card-img-top" alt="Public Safety"
+              style="height: 200px; object-fit: cover" />
+            <div class="card-body">
+              <h5 class="card-title fw-bold text-primary">
+                Public Safety Buildings
+              </h5>
+              <p class="card-text text-dark">
+                Fire stations, police departments, and emergency response
+                facilities.
+              </p>
+              <div class="d-flex align-items-center text-success">
+                <i class="fas fa-check-circle me-2"></i>
+                <small class="fw-semibold">Completed Projects: 9</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Start -->
+  <div class="container-fluid bg-dark text-white py-5 px-sm-3 px-md-5">
+    <div class="row pt-5">
+      <div class="col-lg-3 col-md-6 mb-5">
+        <h4 class="text-primary mb-4">Get In Touch</h4>
+        <p>
+          <i class="fa fa-map-marker-alt mr-2"></i>123 Street, New York, USA
+        </p>
+        <p><i class="fa fa-phone-alt mr-2"></i>+012 345 67890</p>
+        <p><i class="fa fa-envelope mr-2"></i>info@example.com</p>
+        <div class="d-flex justify-content-start mt-4">
+          <a class="btn btn-outline-light rounded-circle text-center mr-2 px-0" style="width: 38px; height: 38px"
+            href="#"><i class="fab fa-twitter"></i></a>
+          <a class="btn btn-outline-light rounded-circle text-center mr-2 px-0" style="width: 38px; height: 38px"
+            href="#"><i class="fab fa-facebook-f"></i></a>
+          <a class="btn btn-outline-light rounded-circle text-center mr-2 px-0" style="width: 38px; height: 38px"
+            href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a class="btn btn-outline-light rounded-circle text-center mr-2 px-0" style="width: 38px; height: 38px"
+            href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-5">
+        <h4 class="text-primary mb-4">Quick Links</h4>
+        <div class="d-flex flex-column justify-content-start">
+          <a class="text-white mb-2" href="index.html"><i class="fa fa-angle-right mr-2"></i>Home</a>
+          <a class="text-white mb-2" href="about.html"><i class="fa fa-angle-right mr-2"></i>About Us</a>
+          <a class="text-white mb-2" href="project.html"><i class="fa fa-angle-right mr-2"></i>Projects</a>
+          <a class="text-white mb-2" href="service.html"><i class="fa fa-angle-right mr-2"></i>Services</a>
+          <a class="text-white mb-2" href="blog.html"><i class="fa fa-angle-right mr-2"></i>Blog</a>
+          <a class="text-white" href="contact.html"><i class="fa fa-angle-right mr-2"></i>Contact</a>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-5">
+        <h4 class="text-primary mb-4">Services</h4>
+        <div class="d-flex flex-column justify-content-start">
+          <a class="text-white mb-2" href="Construction.html"><i class="fa fa-angle-right mr-2"></i>Construction</a>
+          <a class="text-white mb-2" href="Renovation.html"><i class="fa fa-angle-right mr-2"></i>Renovation</a>
+          <a class="text-white" href="Interior.html"><i class="fa fa-angle-right mr-2"></i>Interior Designs</a>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-5">
+        <h4 class="text-primary mb-4">Newsletter</h4>
+        <form action="">
+          <div class="form-group">
+            <input type="text" class="form-control border-0" placeholder="Your Name" required="required" />
+          </div>
+          <div class="form-group">
+            <input type="email" class="form-control border-0" placeholder="Your Email" required="required" />
+          </div>
+          <div>
+            <button class="btn btn-lg btn-primary btn-block border-0" type="submit">
+              Submit Now
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="container border-top border-secondary pt-5">
+      <p class="m-0 text-center text-white">
+        &copy;
+        <a class="text-white font-weight-bold" href="#">Your Site Name</a>.
+        All Rights Reserved. Designed by
+        <a class="text-white font-weight-bold" href="https://nkmoderntechnology.com/">nk modern technology</a>
+      </p>
+    </div>
+  </div>
+  <!-- Footer End -->
+
+  <!-- Back to Top -->
+  <a href="#" class="btn btn-lg btn-primary back-to-top"><i class="fa fa-angle-double-up"></i></a>
+
+  <!-- JavaScript Libraries -->
+  <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+  <script src="lib/easing/easing.min.js"></script>
+  <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+  <script src="lib/isotope/isotope.pkgd.min.js"></script>
+  <script src="lib/lightbox/js/lightbox.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Contact Javascript File -->
+  <script src="mail/jqBootstrapValidation.min.js"></script>
+  <script src="mail/contact.js"></script>
+
+  <!-- Template Javascript -->
+  <script src="js/main.js"></script>
+
+  <script>
+    // Content Slider JavaScript
+    let currentSlideIndex = 0;
+    const slides = document.querySelectorAll(".slider-content");
+    const indicators = document.querySelectorAll(".indicator");
+    const totalSlides = slides.length;
+
+    function showSlide(index) {
+      // Hide all slides
+      slides.forEach((slide) => slide.classList.remove("active"));
+      indicators.forEach((indicator) => indicator.classList.remove("active"));
+
+      // Show current slide
+      slides[index].classList.add("active");
+      indicators[index].classList.add("active");
+    }
+
+    function changeSlide(direction) {
+      currentSlideIndex += direction;
+
+      if (currentSlideIndex >= totalSlides) {
+        currentSlideIndex = 0;
+      } else if (currentSlideIndex < 0) {
+        currentSlideIndex = totalSlides - 1;
+      }
+
+      showSlide(currentSlideIndex);
+    }
+
+    function currentSlide(index) {
+      currentSlideIndex = index - 1;
+      showSlide(currentSlideIndex);
+    }
+
+    // Auto-advance slider every 5 seconds
+    setInterval(() => {
+      changeSlide(1);
+    }, 5000);
+
+    // Smooth scrolling for banner button
+    document
+      .querySelector('a[href="#content"]')
+      .addEventListener("click", function (e) {
+        e.preventDefault();
+        document.querySelector("#content").scrollIntoView({
+          behavior: "smooth",
+        });
+      });
+
+    // Add animation on scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: "0px 0px -50px 0px",
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = "1";
+          entry.target.style.transform = "translateY(0)";
+        }
+      });
+    }, observerOptions);
+
+    // Observe all content sections
+    document.querySelectorAll(".content-section").forEach((section) => {
+      section.style.opacity = "0";
+      section.style.transform = "translateY(30px)";
+      section.style.transition = "opacity 0.8s ease, transform 0.8s ease";
+      observer.observe(section);
+    });
+
+    // Initialize first slide as active
+    showSlide(0);
+  </script>
+</body>
+
+</html>
